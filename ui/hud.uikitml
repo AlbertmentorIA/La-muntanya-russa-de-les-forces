@@ -1,0 +1,49 @@
+<!-- Panell de progrés i indicadors físics. -->
+<style>
+  .root { flex-direction: column; width: 400px; }
+  .content { flex-direction: column; gap: 7px; padding: 22px; }
+  .big { color: #b45309; font-size: 40px; font-weight: 700; }
+  .big:dark { color: #ffd21f; }
+  .speed { color: #be185d; font-size: 40px; font-weight: 700; }
+  .speed:dark { color: #ff7ad9; }
+  .barrow { flex-direction: row; gap: 8px; align-items: center; }
+  .lab { width: 120px; font-size: 17px; color: #3a3b40; }
+  .lab:dark { color: #c9ccd3; }
+  .track { width: 220px; height: 16px; border-radius: 8px; background-color: #d4d0c6; }
+  .track:dark { background-color: #2c2f45; }
+  .pot { height: 16px; border-radius: 8px; background-color: #3d8bff; width: 0px; }
+  .cin { height: 16px; border-radius: 8px; background-color: #ff8a3d; width: 0px; }
+  .freg { height: 16px; border-radius: 8px; background-color: #9aa3b5; width: 0px; }
+
+  .eyebrow { color: #be185d; font-size: 16px; font-weight: 700; letter-spacing: 1.4px; }
+  .eyebrow:dark { color: #ff7ad9; }
+  .heading { color: #1c1d20; font-size: 30px; font-weight: 700; line-height: 36px; }
+  .heading:dark { color: #fafaf7; }
+  .body { color: #3a3b40; font-size: 21px; line-height: 28px; }
+  .body:dark { color: #dddfe3; }
+  .small { color: #3a3b40; font-size: 18px; line-height: 24px; }
+  .small:dark { color: #c9ccd3; }
+  .box { flex-direction: column; gap: 4px; padding-top: 10px; padding-bottom: 10px; padding-left: 14px; padding-right: 14px; border-radius: 14px; background-color: #e8e4da; }
+  .box:dark { background-color: #23263a; }
+  .row { flex-direction: row; gap: 8px; flex-wrap: wrap; align-items: center; }
+
+</style>
+<Panel id="root" class="root">
+  <div class="content">
+    <span class="eyebrow">PROGRÉS</span>
+    <span id="hud-points" class="big">0 punts</span>
+    <span id="hud-badges" class="small">Insígnies: 0 / 8</span>
+    <span id="hud-levels" class="small">Nivells: 0 / 5</span>
+    <span id="hud-pending" class="small">-</span>
+    <div class="box">
+      <span class="eyebrow">INDICADORS</span>
+      <span id="hud-speed" class="speed">0 km/h</span>
+      <span id="hud-height" class="small">Altura: 0 m</span>
+      <span id="hud-slope" class="small">Inclinació: 0°</span>
+      <div class="barrow"><span class="lab">Potencial</span><div class="track"><div id="e-pot" class="pot"></div></div></div>
+      <div class="barrow"><span class="lab">Cinètica</span><div class="track"><div id="e-cin" class="cin"></div></div></div>
+      <div class="barrow"><span class="lab">Fregament</span><div class="track"><div id="e-freg" class="freg"></div></div></div>
+      <span id="hud-energy" class="small">L'energia total no canvia: només es transforma.</span>
+    </div>
+  </div>
+</Panel>

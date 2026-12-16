@@ -1,0 +1,229 @@
+{
+  "version": "iwsdk.scene.v1",
+  "units": "meters",
+  "components": {
+    "com.iwsdk.components.DomeGradient": {
+      "sky": [
+        0.35,
+        0.55,
+        0.95,
+        1
+      ],
+      "equator": [
+        0.95,
+        0.75,
+        0.9,
+        1
+      ],
+      "ground": [
+        0.7,
+        0.72,
+        0.8,
+        1
+      ],
+      "elevationDeg": 24,
+      "azimuthDeg": -31,
+      "dither": true
+    },
+    "com.iwsdk.components.IBLGradient": {
+      "sky": [
+        0.8,
+        0.85,
+        1,
+        1
+      ],
+      "equator": [
+        0.95,
+        0.85,
+        0.9,
+        1
+      ],
+      "ground": [
+        0.5,
+        0.52,
+        0.58,
+        1
+      ],
+      "intensity": 0.45
+    }
+  },
+  "environment": {
+    "toneMapping": "aces",
+    "exposure": 1.2,
+    "shadows": true,
+    "shadowMapType": "pcf"
+  },
+  "resources": {},
+  "nodes": [
+    {
+      "id": "studio-floor",
+      "name": "Studio Floor",
+      "framingRole": "support",
+      "content": {
+        "type": "asset",
+        "asset": "studio-floor",
+        "receiveShadow": true
+      },
+      "components": {
+        "LocomotionEnvironment": {},
+        "DomeFade": {
+          "start": 4,
+          "end": 10
+        }
+      }
+    },
+    {
+      "id": "key-light",
+      "name": "Key Light",
+      "transform": {
+        "position": [
+          -2.3541,
+          11.2763,
+          1.762
+        ],
+        "rotationDeg": [
+          -73.3982,
+          -11.3134,
+          0
+        ]
+      },
+      "components": {
+        "DirectionalLight": {
+          "color": [
+            1,
+            0.945,
+            0.87,
+            1
+          ],
+          "intensity": 2.3,
+          "castShadow": true,
+          "shadowMapSize": "1024",
+          "shadowCameraSize": 4,
+          "shadowCameraNear": 2,
+          "shadowCameraFar": 24,
+          "shadowRadius": 4,
+          "shadowBias": -0.0004,
+          "shadowNormalBias": 0.02
+        }
+      }
+    },
+    {
+      "id": "fill-light",
+      "name": "Fill Light",
+      "components": {
+        "HemisphereLight": {
+          "skyColor": [
+            0.78,
+            0.83,
+            0.96,
+            1
+          ],
+          "groundColor": [
+            0.592,
+            0.608,
+            0.651,
+            1
+          ],
+          "intensity": 1.15
+        }
+      }
+    },
+    {
+      "id": "main-panel",
+      "name": "Panell principal",
+      "content": {
+        "type": "asset",
+        "asset": "main-panel"
+      },
+      "transform": {
+        "position": [
+          0,
+          1.86,
+          -1.8
+        ],
+        "rotationDeg": [
+          -6,
+          0,
+          0
+        ],
+        "scale": 0.27
+      },
+      "components": {
+        "PokeInteractable": {},
+        "RayInteractable": {}
+      }
+    },
+    {
+      "id": "build-panel",
+      "name": "Taller de construcci\u00f3",
+      "content": {
+        "type": "asset",
+        "asset": "build-panel"
+      },
+      "transform": {
+        "position": [
+          1.25,
+          1.2,
+          -0.55
+        ],
+        "rotationDeg": [
+          -12,
+          -52,
+          0
+        ],
+        "scale": 0.2
+      },
+      "components": {
+        "PokeInteractable": {},
+        "RayInteractable": {}
+      }
+    },
+    {
+      "id": "hud-panel",
+      "name": "Progr\u00e9s i indicadors",
+      "content": {
+        "type": "asset",
+        "asset": "hud-panel"
+      },
+      "transform": {
+        "position": [
+          -1.22,
+          1.22,
+          -0.5
+        ],
+        "rotationDeg": [
+          -12,
+          52,
+          0
+        ],
+        "scale": 0.24
+      },
+      "components": {
+        "PokeInteractable": {},
+        "RayInteractable": {}
+      }
+    },
+    {
+      "id": "toast-panel",
+      "name": "Av\u00eds",
+      "content": {
+        "type": "asset",
+        "asset": "toast-panel"
+      },
+      "transform": {
+        "position": [
+          0,
+          1.32,
+          -0.55
+        ],
+        "rotationDeg": [
+          -18,
+          0,
+          0
+        ],
+        "scale": 0.18
+      },
+      "components": {}
+    }
+  ]
+}

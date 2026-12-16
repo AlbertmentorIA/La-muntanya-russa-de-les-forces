@@ -1,0 +1,58 @@
+<!-- Panell de construcció de la via. -->
+<style>
+  .root { flex-direction: column; width: 740px; }
+  .content { flex-direction: column; gap: 9px; padding: 22px; }
+  .piece { width: 226px; }
+  .h0 { color: #1c1d20; font-size: 26px; font-weight: 700; }
+  .h0:dark { color: #ffd21f; }
+
+  .eyebrow { color: #be185d; font-size: 16px; font-weight: 700; letter-spacing: 1.4px; }
+  .eyebrow:dark { color: #ff7ad9; }
+  .heading { color: #1c1d20; font-size: 30px; font-weight: 700; line-height: 36px; }
+  .heading:dark { color: #fafaf7; }
+  .body { color: #3a3b40; font-size: 21px; line-height: 28px; }
+  .body:dark { color: #dddfe3; }
+  .small { color: #3a3b40; font-size: 18px; line-height: 24px; }
+  .small:dark { color: #c9ccd3; }
+  .box { flex-direction: column; gap: 4px; padding-top: 10px; padding-bottom: 10px; padding-left: 14px; padding-right: 14px; border-radius: 14px; background-color: #e8e4da; }
+  .box:dark { background-color: #23263a; }
+  .row { flex-direction: row; gap: 8px; flex-wrap: wrap; align-items: center; }
+
+</style>
+<Panel id="root" class="root">
+  <div class="content">
+    <span class="eyebrow">TALLER DE CONSTRUCCIÓ</span>
+    <div class="row">
+      <span class="small">Altura inicial:</span>
+      <Button id="h0-down"><ButtonLabel>▼</ButtonLabel></Button>
+      <span id="h0-label" class="h0">20 m</span>
+      <Button id="h0-up"><ButtonLabel>▲</ButtonLabel></Button>
+    </div>
+    <span id="sel-info" class="small">-</span>
+    <div class="row">
+      <Button id="p-recte" class="piece"><ButtonLabel><span id="p-recte-label">recte</span></ButtonLabel></Button>
+      <Button id="p-corbaE" class="piece"><ButtonLabel><span id="p-corbaE-label">corbaE</span></ButtonLabel></Button>
+      <Button id="p-corbaD" class="piece"><ButtonLabel><span id="p-corbaD-label">corbaD</span></ButtonLabel></Button>
+      <Button id="p-baixadaS" class="piece"><ButtonLabel><span id="p-baixadaS-label">baixadaS</span></ButtonLabel></Button>
+      <Button id="p-baixadaM" class="piece"><ButtonLabel><span id="p-baixadaM-label">baixadaM</span></ButtonLabel></Button>
+      <Button id="p-baixadaP" class="piece"><ButtonLabel><span id="p-baixadaP-label">baixadaP</span></ButtonLabel></Button>
+      <Button id="p-pujadaS" class="piece"><ButtonLabel><span id="p-pujadaS-label">pujadaS</span></ButtonLabel></Button>
+      <Button id="p-pujadaM" class="piece"><ButtonLabel><span id="p-pujadaM-label">pujadaM</span></ButtonLabel></Button>
+      <Button id="p-pujadaP" class="piece"><ButtonLabel><span id="p-pujadaP-label">pujadaP</span></ButtonLabel></Button>
+      <Button id="p-turo" class="piece"><ButtonLabel><span id="p-turo-label">turo</span></ButtonLabel></Button>
+      <Button id="p-terraS" class="piece"><ButtonLabel><span id="p-terraS-label">terraS</span></ButtonLabel></Button>
+      <Button id="p-terraM" class="piece"><ButtonLabel><span id="p-terraM-label">terraM</span></ButtonLabel></Button>
+      <Button id="p-terraP" class="piece"><ButtonLabel><span id="p-terraP-label">terraP</span></ButtonLabel></Button>
+    </div>
+    <div class="row">
+      <Button id="del-button"><ButtonIcon><Trash2></Trash2></ButtonIcon><ButtonLabel>Esborra</ButtonLabel></Button>
+      <Button id="undo-button"><ButtonIcon><Undo2></Undo2></ButtonIcon><ButtonLabel>Desfés</ButtonLabel></Button>
+      <Button id="end-button"><ButtonIcon><Plus></Plus></ButtonIcon><ButtonLabel>Afegeix al final</ButtonLabel></Button>
+      <Button id="cart-button"><ButtonIcon><MoveRight></MoveRight></ButtonIcon><ButtonLabel>Posa la vagoneta</ButtonLabel></Button>
+    </div>
+    <div class="box">
+      <span id="build-count" class="small">-</span>
+      <span id="build-msg" class="small">-</span>
+    </div>
+  </div>
+</Panel>
